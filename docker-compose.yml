@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: campusmart-db
+    environment:
+      POSTGRES_DB: campusmart
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - campusmart-data:/var/lib/postgresql/data
+
+volumes:
+  campusmart-data:
